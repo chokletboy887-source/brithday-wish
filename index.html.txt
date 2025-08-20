@@ -1,0 +1,169 @@
+!DOCTYPE html
+html lang=en
+head
+  meta charset=UTF-8
+  titleHappy Birthday ❤🎉title
+  style
+    body {
+      margin 0;
+      height 100vh;
+      display flex;
+      justify-content center;
+      align-items center;
+      background linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color white;
+      font-family 'Poppins', sans-serif;
+      text-align center;
+      overflow hidden;
+    }
+
+    h1 {
+      font-size 3em;
+      margin 0;
+      animation glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow 0 0 10px #ff0; }
+      to   { text-shadow 0 0 25px #ff69b4; }
+    }
+
+    #countdown {
+      font-size 1.5em;
+      margin-top 20px;
+    }
+
+     Hearts 
+    .heart {
+      position absolute;
+      width 20px;
+      height 20px;
+      background red;
+      transform rotate(45deg);
+      animation float 6s linear infinite;
+    }
+
+    .heartbefore,
+    .heartafter {
+      content '';
+      position absolute;
+      width 20px;
+      height 20px;
+      background red;
+      border-radius 50%;
+    }
+
+    .heartbefore { top -10px; left 0; }
+    .heartafter { left -10px; top 0; }
+
+    @keyframes float {
+      0%   { transform translateY(0) rotate(45deg); opacity 1; }
+      100% { transform translateY(-120vh) rotate(45deg); opacity 0; }
+    }
+
+     Fireworks 
+    canvas {
+      position absolute;
+      top 0;
+      left 0;
+      z-index -1;
+    }
+  style
+head
+body
+  div
+    h1🎂 Happy Birthday, My Dear ❤h1
+    pThe world just got luckier since you were born ✨p
+    div id=countdowndiv
+  div
+
+  !-- Background Music --
+  audio id=music autoplay loop
+    source src=httpswww2.cs.uic.edu~i101SoundFilesHappyBirthday.mid type=audiomid
+  audio
+
+  canvas id=fireworkscanvas
+
+  script
+     ---- Countdown Timer ----
+    const birthday = new Date(2025-08-25 000000);  🎯 এখানে তোমার crush এর birthday তারিখ দাও
+    const countdownEl = document.getElementById(countdown);
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = birthday - now;
+
+      if (diff = 0) {
+        countdownEl.innerHTML = 🎉 It's your special day! Happy Birthday ❤🎂;
+        return;
+      }
+
+      const days = Math.floor(diff  (1000  60  60  24));
+      const hours = Math.floor((diff  (1000  60  60)) % 24);
+      const minutes = Math.floor((diff  (1000  60)) % 60);
+      const seconds = Math.floor((diff  1000) % 60);
+
+      countdownEl.innerHTML = ⏳ ${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds Left;
+    }
+    setInterval(updateCountdown, 1000);
+
+     ---- Floating Hearts ----
+    function createHeart() {
+      const heart = document.createElement(div);
+      heart.classList.add(heart);
+      heart.style.left = Math.random()  100 + vw;
+      heart.style.animationDuration = (4 + Math.random()  3) + s;
+      document.body.appendChild(heart);
+
+      setTimeout(() = heart.remove(), 6000);
+    }
+    setInterval(createHeart, 400);
+
+     ---- Fireworks ----
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    function random(min, max) {
+      return Math.random()  (max - min) + min;
+    }
+
+    function createFirework(x, y) {
+      const count = 100;
+      for (let i = 0; i  count; i++) {
+        particles.push({
+          x x, y y,
+          dx random(-3, 3),
+          dy random(-3, 3),
+          life 100,
+          color hsl(${random(0,360)}, 100%, 50%)
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) = {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI2);
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life--;
+        if (p.life = 0) particles.splice(i, 1);
+      });
+      requestAnimationFrame(animate);
+    }
+
+    setInterval(() = {
+      createFirework(random(0, canvas.width), random(0, canvas.height2));
+    }, 1500);
+
+    animate();
+  script
+body
+html
